@@ -7,26 +7,25 @@
 <title>Research Synergy Foundation</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Poppins:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,700&display=swap">
 <style>
-/* Layout: deep-teal hero band, then alternating light bands; two-column "what we do", scroll-snap carousels, orange CTA band. */
+/* Layout: RSF brand guideline. Light #F2F2F2 ground, deep teal #084852 bands, yellow #FECD09 accents and square block motif, Open Sans throughout. */
 :root{
-  --teal:#0B4A55; --teal-deep:#08343C; --orange:#FF8A1F; --orange-red:#FF5A2C;
-  --bg:#FFFFFF; --bg-soft:#F2F6F6; --peach:#FFF1E4;
-  --fg:#0F2B31; --muted:#4D6469; --line:#D7E2E3; --card:#FFFFFF;
-  --on-dark:#FFFFFF; --on-dark-muted:#B9D3D6;
-  --ph1:#CFE0E2; --ph2:#E7EFEF;
-  --font-head:'Bricolage Grotesque','Poppins',system-ui,sans-serif;
-  --font-body:'Poppins',system-ui,sans-serif;
-  --font-accent:'Playfair Display',Georgia,serif;
+  --teal:#006C7D; --teal-deep:#084852; --orange:#FECD09; --orange-red:#006C7D; --ink:#272727;
+  --bg:#FFFFFF; --bg-soft:#F2F2F2; --peach:#FECD09;
+  --fg:#272727; --muted:#5A6466; --line:#DCDCDC; --card:#FFFFFF;
+  --on-dark:#FFFFFF; --on-dark-muted:#BFD4D7;
+  --ph1:#DDE6E7; --ph2:#F2F2F2;
+  --font-head:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-body:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-accent:'Open Sans',system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0B1A1D; --bg-soft:#10242830; --peach:#2A1D12;
-  --bg-soft:#102428; --fg:#E8F1F2; --muted:#9DB4B8; --line:#24404A; --card:#132C31;
-  --ph1:#1C3B42; --ph2:#15303A; --teal-deep:#06262C; color-scheme:dark}}
+  --bg:#0A1C1F; --bg-soft:#0F2A2E; --fg:#F2F2F2; --muted:#A9BCBF; --line:#24474C; --card:#123236;
+  --orange-red:#FECD09; --ph1:#1A3A3F; --ph2:#123236; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0B1A1D; --peach:#2A1D12; --bg-soft:#102428; --fg:#E8F1F2; --muted:#9DB4B8; --line:#24404A; --card:#132C31;
-  --ph1:#1C3B42; --ph2:#15303A; --teal-deep:#06262C; color-scheme:dark}
+  --bg:#0A1C1F; --bg-soft:#0F2A2E; --fg:#F2F2F2; --muted:#A9BCBF; --line:#24474C; --card:#123236;
+  --orange-red:#FECD09; --ph1:#1A3A3F; --ph2:#123236; color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.65}
@@ -35,11 +34,12 @@ p{margin:0}
 a{color:inherit}
 .wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 section{padding-block:88px}
-.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-red)}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-red)}
+.eyebrow::before{content:"";width:14px;height:14px;background:var(--orange);flex:none}
 .sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:40px}
 .sec-head h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;max-width:20ch;margin-top:8px}
 .sec-head p{color:var(--muted);max-width:46ch}
-em.acc{font-family:var(--font-accent);font-style:italic;font-weight:600}
+em.acc{font-family:var(--font-accent);font-style:italic;font-weight:700}
 .soft{background:var(--bg-soft)}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 
@@ -66,9 +66,9 @@ em.acc{font-family:var(--font-accent);font-style:italic;font-weight:600}
 .hero .lead{color:var(--on-dark-muted);font-size:1.08rem;max-width:54ch;margin-top:22px}
 .hero .eyebrow{color:var(--orange)}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:2px solid transparent;transition:transform .15s}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:8px;font-weight:600;font-size:.95rem;text-decoration:none;border:2px solid transparent;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
-.btn-primary{background:var(--orange);color:#1C1206}
+.btn-primary{background:var(--orange);color:#272727}
 .btn-ghost{border-color:rgba(255,255,255,.35);color:var(--on-dark)}
 .pillars{display:grid;gap:12px}
 .pillar{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.04)}
@@ -81,7 +81,7 @@ em.acc{font-family:var(--font-accent);font-style:italic;font-weight:600}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .track{border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:22px;min-width:0}
 .track.inst{background:var(--teal);color:var(--on-dark)}
-.track.res{background:var(--peach);color:var(--fg);border:1px solid var(--line)}
+.track.res{background:var(--peach);color:#272727}
 .track .tag{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
 .track h3{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:800}
 .track ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
@@ -89,7 +89,7 @@ em.acc{font-family:var(--font-accent);font-style:italic;font-weight:600}
 .track li b{display:block;font-weight:600}
 .track li span{font-size:.9rem;opacity:.8}
 .track li::before{content:"→";font-weight:700;color:var(--orange)}
-.track.res li::before{color:var(--orange-red)}
+.track.res li::before{color:#084852}
 .track .note{font-size:.8rem;opacity:.65;margin-top:auto}
 @media (max-width:820px){.split{grid-template-columns:1fr}.track{padding:26px}}
 
@@ -150,7 +150,7 @@ em.acc{font-family:var(--font-accent);font-style:italic;font-weight:600}
 .gw-intro{background:var(--teal);color:var(--on-dark);border-radius:24px;padding:36px;display:grid;gap:18px}
 .gw-intro h3{font-size:1.9rem;font-weight:800}
 .gw-intro p{color:var(--on-dark-muted)}
-.gw-intro .badge{justify-self:start;background:var(--orange);color:#1C1206;font-weight:600;font-size:.78rem;padding:6px 14px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
+.gw-intro .badge{justify-self:start;background:var(--orange);color:#272727;font-weight:600;font-size:.78rem;padding:6px 14px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
 .gw-list{display:grid;gap:16px;min-width:0}
 .quote{border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--card);display:grid;gap:14px}
 .quote p{font-size:1rem}
@@ -162,7 +162,7 @@ em.acc{font-family:var(--font-accent);font-style:italic;font-weight:600}
 .reel-thumb{position:relative;display:block;background:var(--ph1)}
 .reel-thumb img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .play{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:var(--orange);box-shadow:0 6px 20px rgba(0,0,0,.25)}
-.play::after{content:"";position:absolute;left:23px;top:18px;border-left:16px solid #1C1206;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.play::after{content:"";position:absolute;left:23px;top:18px;border-left:16px solid #272727;border-top:11px solid transparent;border-bottom:11px solid transparent}
 .reel-body{padding:20px;display:flex;flex-direction:column;gap:6px;justify-content:center}
 .reel-body .lbl{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-red)}
 .reel-body b{font-family:var(--font-head);font-size:1.15rem}
@@ -170,7 +170,7 @@ em.acc{font-family:var(--font-accent);font-style:italic;font-weight:600}
 .reel-body .reel-cta{color:var(--orange-red);font-weight:600;margin-top:6px}
 @media (max-width:560px){.reel{grid-template-columns:1fr}}
 .article{text-decoration:none;color:var(--fg);transition:background .15s;display:grid;grid-template-columns:auto 1fr;gap:16px;padding:18px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line);align-items:start}
-.article:hover{background:var(--peach)}
+.article:hover{border-color:var(--orange)}
 .article:hover b{text-decoration:underline}
 .all-articles{font-weight:600;color:var(--orange-red);text-decoration:none;padding:4px 2px}
 .all-articles:hover{text-decoration:underline}
@@ -180,35 +180,45 @@ em.acc{font-family:var(--font-accent);font-style:italic;font-weight:600}
 @media (max-width:860px){.gateway{grid-template-columns:1fr}.gw-intro{padding:26px}}
 
 /* CTA */
-.cta{background:var(--orange);color:#1C1206}
+.cta{background:var(--orange);color:#272727}
 .cta-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
 .cta h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;letter-spacing:-.01em}
 .cta p{margin-top:16px;max-width:48ch;font-size:1.05rem}
-.cta .btns .btn-dark{background:#0F2B31;color:#fff}
-.cta .btns .btn-line{border-color:#1C1206;color:#1C1206}
-.merch{background:#FFF7EE;border-radius:24px;padding:28px;display:grid;gap:12px;color:#1C1206}
-.merch b{font-family:var(--font-head);font-size:1.35rem}
-.merch p{margin:0;font-size:.95rem;color:#5A3C1E}
-.merch-band{background:var(--peach)}
-.merch-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.cta .btns .btn-dark{background:#084852;color:#fff}
+.cta .btns .btn-line{border-color:#272727;color:#272727}
+.cta{background:var(--teal-deep);color:var(--on-dark)}
+.cta p{color:var(--on-dark-muted)}
+.merch-band{background:var(--peach);color:#272727}
+.merch-band .eyebrow{color:#084852}
+.merch-band .eyebrow::before{background:#084852}
+.merch-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
 .merch-grid h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;margin-top:8px;max-width:18ch}
-.merch-grid p:not(.eyebrow){color:var(--muted);margin-top:14px;max-width:46ch}
+.merch-grid p:not(.eyebrow){color:#3A3A3A;margin-top:14px;max-width:46ch}
 @media (max-width:820px){.merch-grid{grid-template-columns:1fr;gap:28px}}
-.wa{display:grid;gap:6px}
-.wa small{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8A5A2B}
-.wa-num{font-family:var(--font-head);font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;user-select:all}
-.wa-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.wa .btn{padding:11px 20px;font-family:inherit;cursor:pointer;background:transparent}
-.wa .btn-dark{background:#0F2B31;color:#fff}
-.wa .btn-line{border-color:#1C1206;color:#1C1206}
-.socials{display:grid;gap:8px}
-.socials a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:14px;background:#FFE3C7;font-size:.92rem;font-weight:600;text-decoration:none;color:#1C1206;transition:background .15s;min-width:0;overflow-wrap:anywhere}
-.socials a:hover{background:#FFD3A8}
-.socials a small{order:2;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8A5A2B;flex:none}
-.site-links{display:flex;flex-wrap:wrap;gap:18px}
-.site-links a{text-decoration:none}.site-links a:hover{color:var(--on-dark)}
+.icon-row{display:flex;flex-wrap:wrap;gap:16px}
+.icon-btn{width:76px;height:76px;border-radius:20px;display:grid;place-items:center;background:#084852;color:#fff;text-decoration:none;transition:transform .15s,background .15s}
+.icon-btn:hover{transform:translateY(-3px);background:#006C7D}
+.icon-btn svg{width:38px;height:38px}
+.icon-wrap{display:grid;justify-items:center;gap:8px;text-decoration:none;color:#272727;font-size:.78rem;font-weight:600}
+.wa-card{justify-self:end;display:flex;align-items:center;gap:18px;text-decoration:none;color:var(--on-dark)}
+.wa-card .icon-btn{width:96px;height:96px;border-radius:50%;background:#25D366;color:#fff}
+.wa-card .icon-btn:hover{background:#1EBE5A}
+.wa-card .icon-btn svg{width:52px;height:52px}
+.wa-card span{font-weight:700;font-size:1.05rem}
+.wa-card small{display:block;font-weight:400;color:var(--on-dark-muted);font-size:.85rem}
+@media (max-width:820px){.wa-card{justify-self:start}}
+.site-links{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.site-links a{text-decoration:none;display:inline-flex}.site-links a:hover{color:var(--orange)}
+.site-links svg{width:22px;height:22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.logos-more{margin-top:14px}
+.show-all{margin-top:24px;background:transparent;border:2px solid var(--orange-red);color:var(--fg);font-family:inherit;cursor:pointer}
+.infographic{margin:0;border-radius:20px;overflow:hidden;background:#084852;box-shadow:0 24px 48px -28px rgba(8,72,82,.6)}
+.infographic img{display:block;width:100%;height:auto}
+.info-cap{margin-top:14px;font-size:.88rem;color:var(--muted)}
+.info-cap a{color:var(--orange-red);font-weight:600}
 @media (max-width:820px){.cta-grid{grid-template-columns:1fr}}
-footer.site{background:var(--teal-deep);color:var(--on-dark-muted);font-size:.85rem;padding-block:28px}
+footer.site{border-top:1px solid rgba(255,255,255,.12);background:var(--teal-deep);color:var(--on-dark-muted);font-size:.85rem;padding-block:28px}
 footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -221,6 +231,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
       <a class="brand" href="#top" aria-label="Research Synergy Foundation home"><span class="brand-pill"><img src="assets/brand/rsf-logo-alt.png" alt="Research Synergy" width="140" height="86"></span><span class="brand-name">Research Synergy Foundation</span></a>
       <ul>
         <li><a href="#what-we-do">What We Do</a></li>
+        <li><a href="#impact">Impact</a></li>
         <li><a href="#activities">Activities</a></li>
         <li><a href="#press">Press</a></li>
         <li><a href="#f1000">F1000Research</a></li>
@@ -281,25 +292,35 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
   </div>
 </section>
 
+<section id="impact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Our impact</p><h2>RSF in numbers, 2017–2025</h2></div>
+      <p>Across ScholarVein, Reviewer Track, Research Synergy Institute, Research Synergy Press, and the Global Research Community.</p>
+    </div>
+    <figure class="infographic"><a href="assets/infographic-rsf-2017-2025.webp" target="_blank" rel="noopener"><img src="assets/infographic-rsf-2017-2025.webp" width="2000" height="1125" loading="lazy" alt="RSF data 2017 to 2025. ScholarVein: 244 international conferences, 21,453 members from 87 countries, 6,232 manuscripts, 7,190 affiliations, 15 cities. Reviewer Track: 2,240 scientific reviewers, 7,740 articles reviewed, 3,359 fields of study, 32 country representatives. Research Synergy Institute: 21,613 participants, 1,714 universities and institutions, 240 learning and sharing programs. Research Synergy Press: 46 indexed international conference proceedings, 5,358 authors, 2,200 articles published, 22 peer-reviewed indexed international journals, 37 contributing countries. Global Research Community: 4,476 global scholars, 2,474 research interests, 1,927 affiliations, 70 country delegations."></a></figure>
+    <p class="info-cap">Tap the image to open it at full size.</p>
+  </div>
+</section>
+
 <section id="activities" class="soft">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="eyebrow">Gallery</p><h2>Our global network activities</h2></div>
+      <div><p class="eyebrow">Gallery</p><h2>Our global network activities</h2><p style="margin-top:12px">Latest from IHSATEC, the International Halal Science and Technology Conference, held with the Thailand Halal Assembly in Bangkok.</p></div>
       <div class="car-ctrl" data-for="car-photos"><button type="button" aria-label="Previous photos">←</button><button type="button" aria-label="Next photos">→</button></div>
     </div>
     <div class="car photos"><div class="car-track" id="car-photos">
-      <figure class="photo"><img src="assets/photos/01.jpg" alt="Panel discussion on stage at IC-SMS" loading="lazy"><figcaption><b>Plenary panel at IC-SMS</b><span>Conference</span></figcaption></figure>
-      <figure class="photo"><img src="assets/photos/02.jpg" alt="Conference participants in a group photo" loading="lazy"><figcaption><b>Group photo with conference participants</b><span>Conference</span></figcaption></figure>
-      <figure class="photo"><img src="assets/photos/03.jpg" alt="Presenters at laptops during parallel sessions" loading="lazy"><figcaption><b>Parallel presentation sessions</b><span>Conference</span></figcaption></figure>
-      <figure class="photo"><img src="assets/photos/04.jpg" alt="Award presented on stage" loading="lazy"><figcaption><b>Award presentation for presenters</b><span>Conference</span></figcaption></figure>
-      <figure class="photo"><img src="assets/photos/05.jpg" alt="Participants raising hands in a conference hall" loading="lazy"><figcaption><b>International conference participants</b><span>Conference</span></figcaption></figure>
-      <figure class="photo"><img src="assets/photos/06.jpg" alt="Grid of participants in a virtual ICMRSI session" loading="lazy"><figcaption><b>ICMRSI virtual session</b><span>Online</span></figcaption></figure>
-      <figure class="photo"><img src="assets/photos/07.jpg" alt="Online coaching session with LSPU Philippines" loading="lazy"><figcaption><b>Coaching with LSPU Philippines</b><span>Coaching</span></figcaption></figure>
-      <figure class="photo"><img src="assets/photos/08.jpg" alt="Keynote speaker on screen at IC-SMS" loading="lazy"><figcaption><b>Keynote session at IC-SMS</b><span>Conference</span></figcaption></figure>
-      <figure class="photo"><img src="assets/photos/09.jpg" alt="Partner delegation at the RSF office" loading="lazy"><figcaption><b>Partner visit to the RSF office</b><span>Partnership</span></figcaption></figure>
-      <figure class="photo"><img src="assets/photos/10.jpg" alt="Partners holding RSF merchandise bags" loading="lazy"><figcaption><b>Partner visit with RSF merchandise</b><span>Partnership</span></figcaption></figure>
-      <figure class="photo"><img src="assets/photos/11.jpg" alt="Workshop participants in a group photo" loading="lazy"><figcaption><b>Research workshop</b><span>Workshop</span></figcaption></figure>
-      <figure class="photo"><img src="assets/photos/12.jpg" alt="Registration desk at an outdoor event" loading="lazy"><figcaption><b>Event registration desk</b><span>Conference</span></figcaption></figure>
+      <figure class="photo"><img src="assets/photos/ihsatec-01.jpg" alt="Opening address, Green Halal: Beyond Sustainability" loading="lazy"><figcaption><b>Opening address, Green Halal: Beyond Sustainability</b><span>IHSATEC 2025</span></figcaption></figure>
+      <figure class="photo"><img src="assets/photos/ihsatec-02.jpg" alt="Dr. Pornpimol Mahamad, The Halal Science Center, Chulalongkorn University" loading="lazy"><figcaption><b>Dr. Pornpimol Mahamad, The Halal Science Center, Chulalongkorn University</b><span>IHSATEC 2025</span></figcaption></figure>
+      <figure class="photo"><img src="assets/photos/ihsatec-03.jpg" alt="H.E. Arun Boonchom, the Sheikhul Islam of Thailand" loading="lazy"><figcaption><b>H.E. Arun Boonchom, the Sheikhul Islam of Thailand</b><span>IHSATEC 2025</span></figcaption></figure>
+      <figure class="photo"><img src="assets/photos/ihsatec-04.jpg" alt="Keynote at the Thailand Halal Assembly" loading="lazy"><figcaption><b>Keynote at the Thailand Halal Assembly</b><span>IHSATEC 2025</span></figcaption></figure>
+      <figure class="photo"><img src="assets/photos/ihsatec-05.jpg" alt="Best presenter awards on stage" loading="lazy"><figcaption><b>Best presenter awards on stage</b><span>IHSATEC 2024</span></figcaption></figure>
+      <figure class="photo"><img src="assets/photos/ihsatec-06.jpg" alt="Award winners with the organizing committee" loading="lazy"><figcaption><b>Award winners with the organizing committee</b><span>IHSATEC 2024</span></figcaption></figure>
+      <figure class="photo"><img src="assets/photos/ihsatec-07.jpg" alt="Group photo of award recipients" loading="lazy"><figcaption><b>Group photo of award recipients</b><span>IHSATEC 2024</span></figcaption></figure>
+      <figure class="photo"><img src="assets/photos/ihsatec-08.jpg" alt="Assoc. Prof. Dr. Winai Dahlan, The Halal Science Center" loading="lazy"><figcaption><b>Assoc. Prof. Dr. Winai Dahlan, The Halal Science Center</b><span>IHSATEC 2024</span></figcaption></figure>
+      <figure class="photo"><img src="assets/photos/ihsatec-09.jpg" alt="Keynote: Toward Halal Trust Through Digital Technology" loading="lazy"><figcaption><b>Keynote: Toward Halal Trust Through Digital Technology</b><span>IHSATEC 2024</span></figcaption></figure>
+      <figure class="photo"><img src="assets/photos/ihsatec-10.jpg" alt="Closing ceremony" loading="lazy"><figcaption><b>Closing ceremony</b><span>IHSATEC 2024</span></figcaption></figure>
+      <figure class="photo"><img src="assets/photos/ihsatec-11.jpg" alt="Online presenters joining the hybrid sessions" loading="lazy"><figcaption><b>Online presenters joining the hybrid sessions</b><span>IHSATEC 2024</span></figcaption></figure>
     </div></div>
   </div>
 </section>
@@ -418,12 +439,12 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
 <section id="partners">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="eyebrow">Partners</p><h2>Who we have worked with</h2></div>
+      <div><p class="eyebrow">Partners</p><h2>100+ institutions we have worked with</h2></div>
       <p>Universities, publishers, and research platforms that have partnered with RSF.</p>
     </div>
-    <div class="logos">
-      <div class="logo img"><img src="assets/partners/f1000research.png" alt="F1000Research" loading="lazy"></div><div class="logo img"><img src="assets/partners/emerald.png" alt="Emerald Publishing" loading="lazy"></div><div class="logo img"><img src="assets/partners/telkom.png" alt="Telkom Indonesia" loading="lazy"></div><div class="logo img"><img src="assets/partners/telkom-university.png" alt="Telkom University" loading="lazy"></div><div class="logo img"><img src="assets/partners/ucsi.png" alt="UCSI University" loading="lazy"></div><div class="logo img"><img src="assets/partners/mmu.jpg" alt="Multimedia University" loading="lazy"></div><div class="logo img"><img src="assets/partners/aou.png" alt="Arab Open University" loading="lazy"></div><div class="logo img"><img src="assets/partners/siu.png" alt="SIU" loading="lazy"></div><div class="logo img"><img src="assets/partners/ecu.png" alt="ECU" loading="lazy"></div><div class="logo img"><img src="assets/partners/unair.png" alt="Universitas Airlangga" loading="lazy"></div><div class="logo img"><img src="assets/partners/uii.png" alt="Universitas Islam Indonesia" loading="lazy"></div><div class="logo img"><img src="assets/partners/nwu.jpeg" alt="Northwestern University Philippines" loading="lazy"></div><div class="logo img"><img src="assets/partners/modul-dubai.png" alt="Modul University Dubai" loading="lazy"></div><div class="logo img"><img src="assets/partners/binus.png" alt="BINUS University" loading="lazy"></div><div class="logo img"><img src="assets/partners/ut.png" alt="Universitas Terbuka" loading="lazy"></div><div class="logo img"><img src="assets/partners/paramadina.png" alt="Universitas Paramadina" loading="lazy"></div><div class="logo img"><img src="assets/partners/fia-ui.png" alt="FIA Universitas Indonesia" loading="lazy"></div><div class="logo img"><img src="assets/partners/uia.png" alt="UIA" loading="lazy"></div><div class="logo img"><img src="assets/partners/umj.png" alt="UMJ" loading="lazy"></div><div class="logo img"><img src="assets/partners/polines.png" alt="Politeknik Negeri Semarang" loading="lazy"></div><div class="logo img"><img src="assets/partners/perbanas.png" alt="Perbanas" loading="lazy"></div><div class="logo img"><img src="assets/partners/seara.png" alt="SEARA" loading="lazy"></div><div class="logo img"><img src="assets/partners/wcc.png" alt="WCC" loading="lazy"></div><div class="logo img"><img src="assets/partners/ipes.png" alt="IPES BS" loading="lazy"></div>
-    </div>
+    <div class="logos"><div class="logo img"><img src="assets/partners/001.png" alt="Emerald" loading="lazy"></div><div class="logo img"><img src="assets/partners/002.jpg" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/003.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/004.png" alt="f1000" loading="lazy"></div><div class="logo img"><img src="assets/partners/005.png" alt="Telkom Corp" loading="lazy"></div><div class="logo img"><img src="assets/partners/006.png" alt="SIU" loading="lazy"></div><div class="logo img"><img src="assets/partners/007.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/008.png" alt="ucsi" loading="lazy"></div><div class="logo img"><img src="assets/partners/009.png" alt="AOU" loading="lazy"></div><div class="logo img"><img src="assets/partners/010.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/011.png" alt="ecu" loading="lazy"></div><div class="logo img"><img src="assets/partners/012.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/013.jpg" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/014.png" alt="PASCA UNAIR" loading="lazy"></div><div class="logo img"><img src="assets/partners/015.png" alt="WCC" loading="lazy"></div><div class="logo img"><img src="assets/partners/016.png" alt="UMJ" loading="lazy"></div><div class="logo img"><img src="assets/partners/017.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/018.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/019.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/020.png" alt="modul dubai" loading="lazy"></div><div class="logo img"><img src="assets/partners/021.png" alt="SEARA" loading="lazy"></div><div class="logo img"><img src="assets/partners/022.png" alt="UIA" loading="lazy"></div><div class="logo img"><img src="assets/partners/023.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/024.png" alt="RSF partner institution" loading="lazy"></div></div>
+    <div class="logos logos-more" id="more-partners" hidden><div class="logo img"><img src="assets/partners/025.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/026.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/027.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/028.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/029.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/030.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/031.png" alt="POLINES" loading="lazy"></div><div class="logo img"><img src="assets/partners/032.png" alt="e Halal" loading="lazy"></div><div class="logo img"><img src="assets/partners/033.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/034.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/035.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/036.png" alt="Perbanas" loading="lazy"></div><div class="logo img"><img src="assets/partners/037.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/038.png" alt="CCC" loading="lazy"></div><div class="logo img"><img src="assets/partners/039.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/040.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/041.png" alt="IPES BS" loading="lazy"></div><div class="logo img"><img src="assets/partners/042.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/043.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/044.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/045.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/046.png" alt="ubl" loading="lazy"></div><div class="logo img"><img src="assets/partners/047.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/048.png" alt="UP" loading="lazy"></div><div class="logo img"><img src="assets/partners/049.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/050.png" alt="sirg" loading="lazy"></div><div class="logo img"><img src="assets/partners/051.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/052.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/053.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/054.png" alt="telkom university" loading="lazy"></div><div class="logo img"><img src="assets/partners/055.jpg" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/056.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/057.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/058.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/059.png" alt="aperti bumn" loading="lazy"></div><div class="logo img"><img src="assets/partners/060.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/061.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/062.png" alt="paramadina" loading="lazy"></div><div class="logo img"><img src="assets/partners/063.png" alt="universitas terbuka" loading="lazy"></div><div class="logo img"><img src="assets/partners/064.png" alt="iaom" loading="lazy"></div><div class="logo img"><img src="assets/partners/065.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/066.png" alt="darmajaya" loading="lazy"></div><div class="logo img"><img src="assets/partners/067.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/068.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/069.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/070.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/071.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/072.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/073.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/074.png" alt="stidki" loading="lazy"></div><div class="logo img"><img src="assets/partners/075.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/076.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/077.png" alt="asdi" loading="lazy"></div><div class="logo img"><img src="assets/partners/078.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/079.png" alt="fia ui" loading="lazy"></div><div class="logo img"><img src="assets/partners/080.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/081.png" alt="uper" loading="lazy"></div><div class="logo img"><img src="assets/partners/082.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/083.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/084.png" alt="crms" loading="lazy"></div><div class="logo img"><img src="assets/partners/085.png" alt="omah" loading="lazy"></div><div class="logo img"><img src="assets/partners/086.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/087.png" alt="telkomin" loading="lazy"></div><div class="logo img"><img src="assets/partners/088.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/089.png" alt="binus" loading="lazy"></div><div class="logo img"><img src="assets/partners/090.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/091.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/092.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/093.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/094.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/095.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/096.png" alt="dapentelkom" loading="lazy"></div><div class="logo img"><img src="assets/partners/097.png" alt="peduatel" loading="lazy"></div><div class="logo img"><img src="assets/partners/098.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/099.png" alt="itk" loading="lazy"></div><div class="logo img"><img src="assets/partners/100.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/101.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/102.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/103.png" alt="RSF partner institution" loading="lazy"></div><div class="logo img"><img src="assets/partners/104.png" alt="RSF partner institution" loading="lazy"></div></div>
+    <button type="button" class="btn show-all" id="show-all" aria-expanded="false" aria-controls="more-partners">Show all 104 partners</button>
   </div>
 </section>
 
@@ -434,10 +455,10 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
       <h2>Follow us and get RSF special merchandise</h2>
       <p>Follow our accounts, show the follow to our team at the booth, and take home RSF special merchandise.</p>
     </div>
-    <div class="socials">
-      <a href="https://www.instagram.com/researchsynergyfoundation/" target="_blank" rel="noopener"><small>Instagram</small>@researchsynergyfoundation</a>
-      <a href="https://www.instagram.com/temanpublikasi/" target="_blank" rel="noopener"><small>Instagram</small>@temanpublikasi</a>
-      <a href="https://www.youtube.com/@ResearchSynergyFoundation-rsf" target="_blank" rel="noopener"><small>YouTube</small>Research Synergy Foundation</a>
+    <div class="icon-row">
+      <a class="icon-wrap" href="https://www.instagram.com/researchsynergyfoundation/" target="_blank" rel="noopener" aria-label="Instagram @researchsynergyfoundation" title="@researchsynergyfoundation"><span class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span>RSF</a>
+      <a class="icon-wrap" href="https://www.instagram.com/temanpublikasi/" target="_blank" rel="noopener" aria-label="Instagram @temanpublikasi" title="@temanpublikasi"><span class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span>Teman Publikasi</a>
+      <a class="icon-wrap" href="https://www.youtube.com/@ResearchSynergyFoundation-rsf" target="_blank" rel="noopener" aria-label="YouTube Research Synergy Foundation" title="YouTube"><span class="icon-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5.2 3L10 15z" fill="#084852"/></svg></span>YouTube</a>
     </div>
   </div>
 </section>
@@ -448,28 +469,16 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
       <h2>Find out what we can do for you</h2>
       <p>Ask our admin about calls for papers, conference dates, coaching batches, or a partnership with your institution.</p>
     </div>
-    <div class="merch">
-      <div class="wa">
-        <small>Chat with RSF admin on WhatsApp</small>
-        <span class="wa-num" id="wa-num">+62 811 227 479</span>
-        <div class="wa-actions">
-          <a class="btn btn-dark" href="https://wa.me/62811227479" target="_blank" rel="noopener">Chat on WhatsApp</a>
-          <button type="button" class="btn btn-line" id="wa-copy">Copy number</button>
-        </div>
-      </div>
-    </div>
+    <a class="wa-card" href="https://wa.me/62811227479" target="_blank" rel="noopener" aria-label="Chat with RSF admin on WhatsApp"><span class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 8 19.4z"/><path d="M8.6 7.9c.3-.4.7-.4 1-.1l1 1.6c.2.3.1.6-.1.9l-.5.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.5c.3-.2.6-.3.9-.1l1.6 1c.3.2.3.7-.1 1-.9.9-2 1.2-3.2.6a9.4 9.4 0 0 1-4.7-4.7c-.6-1.2-.3-2.3.6-3.2z" fill="currentColor" stroke="none"/></svg></span><span>Chat with RSF admin<small>WhatsApp</small></span></a>
   </div>
 </section>
 </main>
 
-<footer class="site"><div class="wrap"><span>© 2026 Research Synergy Foundation</span><span class="site-links"><a href="https://www.instagram.com/researchsynergyfoundation/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@ResearchSynergyFoundation-rsf" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/temanpublikasi/" target="_blank" rel="noopener">Teman Publikasi</a><a href="https://www.researchsynergy.org/" target="_blank" rel="noopener">researchsynergy.org</a></span></div></footer>
+<footer class="site"><div class="wrap"><span>© 2026 Research Synergy Foundation</span><span class="site-links"><a href="https://www.instagram.com/researchsynergyfoundation/" target="_blank" rel="noopener" aria-label="Instagram @researchsynergyfoundation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.instagram.com/temanpublikasi/" target="_blank" rel="noopener" aria-label="Instagram @temanpublikasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.youtube.com/@ResearchSynergyFoundation-rsf" target="_blank" rel="noopener" aria-label="YouTube Research Synergy Foundation"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5.2 3L10 15z" fill="var(--teal-deep)"/></svg></a><a href="https://wa.me/62811227479" target="_blank" rel="noopener" aria-label="WhatsApp RSF admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 8 19.4z"/><path d="M8.6 7.9c.3-.4.7-.4 1-.1l1 1.6c.2.3.1.6-.1.9l-.5.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.5c.3-.2.6-.3.9-.1l1.6 1c.3.2.3.7-.1 1-.9.9-2 1.2-3.2.6a9.4 9.4 0 0 1-4.7-4.7c-.6-1.2-.3-2.3.6-3.2z" fill="currentColor" stroke="none"/></svg></a><a href="https://www.researchsynergy.org/" target="_blank" rel="noopener">researchsynergy.org</a></span></div></footer>
 
 <script>
-(function(){var b=document.getElementById('wa-copy');if(!b)return;b.addEventListener('click',function(){
-  var n='+62 811 227 479';function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy number'},1600)}
-  function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('wa-num'));var s=getSelection();s.removeAllRanges();s.addRange(r)}
-  try{navigator.clipboard.writeText(n).then(done,sel)}catch(e){sel()}
-})})();
+(function(){var b=document.getElementById('show-all'),m=document.getElementById('more-partners');if(!b||!m)return;
+b.addEventListener('click',function(){var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',String(o));b.textContent=o?'Show fewer partners':'Show all 104 partners';if(!o)document.getElementById('partners').scrollIntoView({behavior:'smooth'})})})();
 document.querySelectorAll('.car-ctrl').forEach(function(c){
   var t=document.getElementById(c.dataset.for); var b=c.querySelectorAll('button');
   function step(){var f=t.firstElementChild;return f?f.getBoundingClientRect().width+18:300}

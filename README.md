@@ -4,4 +4,4 @@ Landing page introducing Research Synergy Foundation (RSF): what we do for insti
 
 Static HTML/CSS/JS. Open `index.html` in a browser.
 
-Activity photos and partner logos come from researchsynergy.org; journal covers from journals.researchsynergypress.com. Business lines from scholaross.com and scalistic.io; e-courses from utas.me/temanpublikasi. F1000Research articles link to the RSF gateway.
+Styled per the RSF Brand Guideline (Open Sans; #084852, #FECD09, #272727, #006C7D). IHSATEC photos and all partner logos come from researchsynergy.org; journal covers from journals.researchsynergypress.com. Business lines from scholaross.com and scalistic.io; e-courses from utas.me/temanpublikasi. F1000Research articles link to the RSF gateway.
